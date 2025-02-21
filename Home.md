@@ -25,7 +25,9 @@ the builder is done).
 
 # Configuration Options
 
-## File Operations
+## Default Options
+
+These options are available for ALL tools **Except** colors and wallpaper
 
 **Appending contents of a theme-specific file**
 
@@ -91,8 +93,16 @@ This will instruct the theme builder to append the contents of
 `theme/i3_catppuccin/build/fish/fish.config`
 
 
+**Using a different template directory**
+It's possible to change where the theme builder looks for the template
+configuration by passing `template_dir`
+
+```yaml
+nvim:
+    template_dir: default_configs/nvchad
+```
+
 ## Non-program-specific configurations
-WIP
 
 ### Colorscheme (`colors`)
 
@@ -213,19 +223,102 @@ export MY_ENV_VARIABLE = ...
 The behavior of fish is identical to Bash
 
 ### Hyprland
+
 WIP
+
 ### i3 
+
 WIP
+```
+i3:
+    terminal:
+```
+
 ### Kitty
-WIP
+
+Kitty does not have any configuration options past the default (i.e. file
+appending or file copying). However, it does look at other configuration options
+and add to it's config file accordingly:
+
+- if `fish` is also in the config (i.e. use the fish shell instead of bash),
+  then this module will append `chsh -s /usr/bin/fish` to the theme's config
+
+- if `font_family` is also in the config, then `font_family = family {font
+  name}` will be appended to the config
+
 ### Neovim
-WIP
+
+**2 ways to set colorscheme for neovim**
+```yaml
+nvim:
+    colorscheme: gruvbox
+```
+
+```yaml
+nvim:
+    colorscheme:
+        colorscheme: gruvbox
+        file: lua/options.lua
+```
+
+`colorscheme`: the parser for colorscheme will search for the pattern
+`vim.cmd([[colorscheme `
+
+**If you use nvchad, there is a separate parser for its colorscheme**
+```yaml
+nvim:
+    template_dir: default_configs/nvchad
+    nvchad_colorscheme: gruvbox
+    nvchad_separator: default
+```
 ### Picom
-WIP
+Picom does not have any configuration options besides the default. However, when
+the theme builder runs, it also executes a shell command `killall picom` to
+ensure the process is restarted when the new theme is built. 
+
+The default config for picom is fairly minimal, so I would recommend overwriting
+it with your own
+
+```yaml
+picom:
+    template_dir: theme_name/picom/you_picom_config.conf
+```
+
 ### Polybar
-WIP
+Since I don't have any default behavior assigned to my polybar setup, I did not
+make a template config for this. As a result, **you are required to provide a
+custom polybar config in `theme_name/polybar/config.ini`**. 
+
+Additionally, if you have multiple bars, you must pass them as a list in the
+config, like so:
+
+```yaml
+polybar: 
+  bars: [left, center, right, tray]
+```
+
+When parsing polybar, the theme builder will:
+1. verify that `theme_name/polybar/config.ini` exists
+2. automatically append the following snippet to the theme's polybar config:
+```yaml
+    overwrite:
+        - to: polybar/config.ini
+          from: config.ini
+```
+3. parse the colors by replacing any string within angle brackets (e.g. `<red>`)
+   with the corresponding hex code in `colorscheme.json`
+4. Copy `scripts/i3_polybar_start.sh` to the polybar folder 
+5. Add the contents of the `bars` argument to the `i3_polybar_start.sh` script
+   to activate the correct bars. If no bars specified in `theme.yaml`, this
+   defaults to `["main"]`
+
 ### Rofi
-WIP
+Rofi does not have any configuration options beyond the default
+
 ### Tmux 
-WIP
+Tmux does not have any configuration options beyond the default. However, the
+theme builder does append `run '~/.tmux/plugins/tpm/tpm'` to the very end of
+`.tmux.conf`
+
 ### Waybar
+WIP
