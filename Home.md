@@ -29,7 +29,7 @@ the builder is done).
 
 These options are available for ALL tools **Except** colors and wallpaper
 
-**Appending contents of a theme-specific file**
+### Appending or Overwriting the contents of a file
 
 All themes support overwriting or appending arbitrary files for each tool /
 program. Simple pass a list to the tool's settings indicating the source file
@@ -93,7 +93,8 @@ This will instruct the theme builder to append the contents of
 `theme/i3_catppuccin/build/fish/fish.config`
 
 
-**Using a different template directory**
+### Using a different template directory
+
 It's possible to change where the theme builder looks for the template
 configuration by passing `template_dir`
 
