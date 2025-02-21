@@ -96,11 +96,11 @@ This will instruct the theme builder to append the contents of
 ### Using a different template directory
 
 It's possible to change where the theme builder looks for the template
-configuration by passing `template_dir`
+configuration by passing `template_path`
 
 ```yaml
 nvim:
-    template_dir: default_configs/nvchad
+    template_path: default_configs/nvchad
 ```
 
 ## Non-program-specific configurations
@@ -268,7 +268,7 @@ nvim:
 **If you use nvchad, there is a separate parser for its colorscheme**
 ```yaml
 nvim:
-    template_dir: default_configs/nvchad
+    template_path: default_configs/nvchad
     nvchad_colorscheme: gruvbox
     nvchad_separator: default
 ```
@@ -282,7 +282,7 @@ it with your own
 
 ```yaml
 picom:
-    template_dir: theme_name/picom/you_picom_config.conf
+    template_path: theme_name/picom/you_picom_config.conf
 ```
 
 ### Polybar
