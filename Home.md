@@ -170,12 +170,30 @@ wallpaper:
     file: cat1.jpg
 ```
 
+### Scripts
+
+If there are any scripts that need to run to install a theme (e.g. setting the
+kitty theme), put those scripts in a single directory and pass the theme_scripts
+option in the theme's config like this:
+
+```yaml
+theme_scripts:
+    path: /path/to/your/scripts
+```
+
+For example:
+
+```yaml
+theme_scripts:
+    path: ./theme/i3_catppuccin/scripts/
+```
+
 ## Program configurations
 
 The following sections describes how to configure each program.
 
 ### Alacritty
-WIP
+Alacritty does not take any configuration options beyond the default
 
 ### Bash
 
@@ -229,11 +247,34 @@ WIP
 
 ### i3 
 
-WIP
-```
+i3 doesn't have any custom options that can be set in the theme's yaml file,
+however the default config does not have any options related to customizing the
+visuals. Instead, pass a file that appends to the default configuration:
+
+```yaml
 i3:
-    terminal:
+    append:
+        - from: config
+          to: i3/config
 ```
+
+Your config file to append should at least have the color settings plus any
+additional settings. This is a snippet from the file to append for i3_catppuccin
+(located in `./themes/i3_catppuccin/i3/config`)
+
+```config
+#                        border             background          text            indicator       child bdr
+client.focused	         {{ mauve }}        {{ peach }}         {{ mantle }}      {{ mauve }}	    {{ mauve }}
+client.focused_inactive	 {{ surface0 }}     {{ peach }}         {{ mantle }}	    {{ surface0 }}	    {{ surface0 }}
+client.unfocused	     {{ surface0 }}     {{ peach }}           {{ mantle }}	    {{ surface0 }}	    {{ surface0 }}
+client.urgent	         {{ red }}          {{ red }}         {{ mantle }}	    {{ red }}       {{ red }}
+client.placeholder	     {{ surface0 }}     {{ peach }}         {{ mantle }}	    {{ mauve }}	    {{ mauve }}
+
+client.background	{{ crust }}
+```
+Note that the colors are set using a jinja template. The names in the curly
+braces correspond to the colors in colors/colorscheme.json
+
 
 ### Kitty
 
@@ -322,4 +363,5 @@ theme builder does append `run '~/.tmux/plugins/tpm/tpm'` to the very end of
 `.tmux.conf`
 
 ### Waybar
+
 WIP
