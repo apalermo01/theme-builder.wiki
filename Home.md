@@ -365,3 +365,37 @@ theme builder does append `run '~/.tmux/plugins/tpm/tpm'` to the very end of
 ### Waybar
 
 WIP
+
+### qt / GTK themes
+Support for qt / GTK theming is a work in progress, however this does support
+changing colorschemes via `~/.local/share/color-schemes/` and running something
+like `plasma-apply-colorscheme`. 
+
+1. Create an apps/install.sh script that downloads a .colors file and puts it in
+`~/.local/share/color-schemes/`
+
+```bash
+#!/usr/bin/env bash
+# themes/i3_dracula/apps/install.sh
+
+
+echo "$(curl -L https://raw.githubusercontent.com/dracula/gtk/refs/heads/master/kde/color-schemes/Dracula.colors)" > $HOME/.local/share/color-schemes/Dracula.colors
+```
+
+2. Put this in the theme config
+```yml
+# themes/i3_dracula/theme.yaml
+
+
+apps:
+  name: Dracula
+  provides:
+    qt: 
+      - colorscheme
+
+  requires:
+    qt.colorscheme: plasma-apply-colorscheme 
+
+```
+
+This will append `plasma-apply-colorscheme Dracula` to `~/.config/install_theme.sh`. Run this script whenever you switch themes to apply the settings.
