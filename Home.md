@@ -386,7 +386,6 @@ echo "$(curl -L https://raw.githubusercontent.com/dracula/gtk/refs/heads/master/
 ```yml
 # themes/i3_dracula/theme.yaml
 
-
 apps:
   name: Dracula
   provides:
@@ -399,3 +398,23 @@ apps:
 ```
 
 This will append `plasma-apply-colorscheme Dracula` to `~/.config/install_theme.sh`. Run this script whenever you switch themes to apply the settings.
+
+### Okular
+Okular doesn't have any configuration options beyond the default. However, if 'apps' was also passed in the config, then it will set the colorscheme for okular to the name passed in apps.
+
+Example:
+
+```yml
+# Sets the okular theme to Dracula
+apps:
+  name: Dracula
+  provides:
+    qt: 
+      - colorscheme
+
+  requires:
+    qt.colorscheme: plasma-apply-colorscheme 
+
+okular: {}
+```
+
